@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHC Leaderboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="brand-logo">
+    <img src="brickyard-logo.png" alt="The Brickyard logo" />
+  </div>
+  <main class="app-shell">
+    <header class="header">
+      <div class="title-block">
+        <p class="subtitle">PHILIPPINE CUP MINI 4WD LEADERBOARD</p>
+        <p class="page-label" id="page-label">Visitor View</p>
+      </div>
+      <div class="status-panel">
+        <p id="last-updated">Last updated: --</p>
+        <p id="saved-source" class="saved-source"></p>
+        <button id="account-btn" class="action-btn secondary">ADMIN LOGIN</button>
+      </div>
+    </header>
+
+    <section class="auth-panel hidden" id="auth-panel">
+      <div class="auth-box" id="login-box">
+        <h2>Admin Sign In</h2>
+        <div class="form-field">
+          <label for="login-username">Username</label>
+          <input id="login-username" type="text" autocomplete="username" />
+        </div>
+        <div class="form-field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" />
+        </div>
+        <button id="login-btn" class="action-btn">Login</button>
+      </div>
+    </section>
+
+    <section class="controls admin-controls hidden" id="admin-controls">
+      <div class="control-row">
+        <label class="file-upload">
+          <span>Upload Excel/CSV</span>
+          <input id="file-input" type="file" accept=".xlsx,.xls,.csv" />
+        </label>
+        <div class="url-loader">
+          <input id="online-url" type="url" placeholder="Paste Excel/CSV URL" />
+          <button id="load-url-btn" class="action-btn secondary">Load Online File</button>
+          <button id="export-btn" class="action-btn secondary">Export CSV</button>
+        </div>
+      </div>
+      <div class="control-row">
+        <button id="logout-btn" class="action-btn secondary">Logout</button>
+      </div>
+    </section>
+
+    <section class="controls">
+      <input id="search-input" type="search" class="search-input" placeholder="Search racer name" aria-label="Search racer name" />
+    </section>
+
+    <section class="leaderboard-card">
+      <div class="table-wrapper">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Racer's Name</th>
+              <th>Round 1</th>
+              <th>Round 2</th>
+              <th>Round 3</th>
+              <th>Round 4</th>
+              <th>Round 5</th>
+              <th>Round 6</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="notes">
+      <p id="notes-text">Visitor view is read-only and shows the latest saved leaderboard data.</p>
+      <p>Admin login allows uploading and updating the leaderboard.</p>
+    </section>
+  </main>
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

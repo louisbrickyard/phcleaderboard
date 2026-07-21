@@ -1,3 +1,34 @@
+# Philippine Cup Live Leaderboard
+
+This repository now includes a simple online version of the Philippine Cup leaderboard inspired by the Excel leaderboard image.
+
+## Files
+
+- `index.html` — main leaderboard interface
+- `style.css` — styling for the live leaderboard
+- `script.js` — leaderboard logic, sorting, score entry, and CSV export
+
+## Features
+
+- editable racer names and round scores
+- automatic total calculation and rank ordering
+- add new racers
+- reset to the default racer list
+- export leaderboard to CSV
+- removed the demo "Simulate Live Scores" feature for a cleaner leaderboard experience
+
+## Usage
+
+1. Open `index.html` in a browser.
+2. Edit scores directly in the table.
+3. Click `Export CSV` to download the leaderboard.
+
+## Notes
+
+This version is client-side only and works without a backend. If you want a real live leaderboard with multiple viewers updating simultaneously, I can help add a backend using Firebase, Node.js, or another service.
+
+---
+
 Disclaimer for Mini 4WD events hosted by Brickyard
 
 The following disclaimers have been established for Mini 4WD events (hereinafter referred to as "Mini 4WD Events") hosted by The Brickyard (hereinafter referred to as "Organizers").

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHC Leaderboard Visitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="brand-logo">
+    <img src="brickyard-logo.png" alt="The Brickyard logo" />
+  </div>
+  <main class="app-shell">
+    <header class="header">
+      <div class="title-block">
+        <p class="subtitle">PHILIPPINE CUP MINI 4WD LEADERBOARD</p>
+        <p class="page-label">Visitor View</p>
+      </div>
+      <div class="status-panel">
+        <p id="last-updated">Last updated: --</p>
+      </div>
+    </header>
+
+    <section class="leaderboard-card">
+      <div class="table-wrapper">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Racer's Name</th>
+              <th>Round 1</th>
+              <th>Round 2</th>
+              <th>Round 3</th>
+              <th>Round 4</th>
+              <th>Round 5</th>
+              <th>Round 6</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="notes">
+      <p>Visitor page is read-only and shows the latest leaderboard data saved by admin.</p>
+      <p>Visit the <a href="admin.html">Admin Page</a> to update scores and upload files.</p>
+    </section>
+  </main>
+
+  <script src="visitor.js"></script>
+</body>
+</html>

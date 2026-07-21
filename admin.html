@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHC Leaderboard Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="brand-logo">
+    <img src="brickyard-logo.png" alt="The Brickyard logo" />
+  </div>
+  <main class="app-shell">
+    <header class="header">
+      <div class="title-block">
+        <p class="subtitle">PHILIPPINE CUP MINI 4WD LEADERBOARD</p>
+        <p class="page-label">Admin Dashboard</p>
+      </div>
+      <div class="status-panel">
+        <button id="account-btn" class="action-btn secondary">ADMIN LOGIN</button>
+      </div>
+    </header>
+
+    <section class="auth-panel hidden" id="auth-panel">
+      <div class="auth-box hidden" id="create-account-box">
+        <h2>Create Admin Account</h2>
+        <p>Set up your admin username and password.</p>
+        <div class="form-field">
+          <label for="create-username">Username</label>
+          <input id="create-username" type="text" autocomplete="username" />
+        </div>
+        <div class="form-field">
+          <label for="create-password">Password</label>
+          <input id="create-password" type="password" autocomplete="new-password" />
+        </div>
+        <div class="form-field">
+          <label for="create-password-confirm">Confirm password</label>
+          <input id="create-password-confirm" type="password" autocomplete="new-password" />
+        </div>
+        <button id="create-account-btn" class="action-btn">Create Admin</button>
+      </div>
+
+      <div class="auth-box hidden" id="login-box">
+        <h2>Admin Sign In</h2>
+        <div class="form-field">
+          <label for="login-username">Username</label>
+          <input id="login-username" type="text" autocomplete="username" />
+        </div>
+        <div class="form-field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" />
+        </div>
+        <button id="login-btn" class="action-btn">Login</button>
+      </div>
+    </section>
+
+    <section class="controls admin-controls hidden" id="admin-controls">
+      <div class="control-row">
+        <label class="file-upload">
+          <span>Upload Excel/CSV</span>
+          <input id="file-input" type="file" accept=".xlsx,.xls,.csv" />
+        </label>
+        <div class="url-loader">
+          <input id="online-url" type="url" placeholder="Paste Excel/CSV URL" />
+          <button id="load-url-btn" class="action-btn secondary">Load Online File</button>
+          <button id="export-btn" class="action-btn secondary">Export CSV</button>
+        </div>
+      </div>
+      <div class="control-row">
+        <input id="search-input" type="search" class="search-input" placeholder="Search racer name" aria-label="Search racer name" />
+        <button id="logout-btn" class="action-btn secondary">Logout</button>
+      </div>
+    </section>
+
+    <section class="leaderboard-card admin-dashboard hidden" id="admin-dashboard">
+      <div class="table-wrapper">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Racer's Name</th>
+              <th>Round 1</th>
+              <th>Round 2</th>
+              <th>Round 3</th>
+              <th>Round 4</th>
+              <th>Round 5</th>
+              <th>Round 6</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="notes admin-dashboard hidden">
+      <p>Use file upload or online URL to load a leaderboard. Visitor page will display the latest saved results.</p>
+    </section>
+
+    <section class="notes">
+      <p>Open <a href="index.html">Visitor Page</a> to view the leaderboard without editing.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
