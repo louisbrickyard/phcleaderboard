@@ -54,8 +54,12 @@
       </div>
     </section>
 
+    <section class="controls viewer-controls" id="viewer-controls">
+      <input id="search-input" type="search" class="search-input" placeholder="Search racer name" aria-label="Search racer name" />
+    </section>
+
     <section class="controls admin-controls hidden" id="admin-controls">
-      <div class="control-row">
+      <div class="control-row admin-tools-row">
         <label class="file-upload">
           <span>Upload Excel/CSV</span>
           <input id="file-input" type="file" accept=".xlsx,.xls,.csv" />
@@ -66,13 +70,19 @@
           <button id="export-btn" class="action-btn secondary">Export CSV</button>
         </div>
       </div>
-      <div class="control-row">
-        <input id="search-input" type="search" class="search-input" placeholder="Search racer name" aria-label="Search racer name" />
+      <div class="control-row admin-settings-row">
+        <div class="credential-form">
+          <input id="current-password" type="password" placeholder="Current password" autocomplete="current-password" />
+          <input id="new-username" type="text" placeholder="New username" autocomplete="username" />
+          <input id="new-password" type="password" placeholder="New password" autocomplete="new-password" />
+          <input id="confirm-password" type="password" placeholder="Confirm password" autocomplete="new-password" />
+          <button id="change-credentials-btn" class="action-btn">Change Admin Login</button>
+        </div>
         <button id="logout-btn" class="action-btn secondary">Logout</button>
       </div>
     </section>
 
-    <section class="leaderboard-card admin-dashboard hidden" id="admin-dashboard">
+    <section class="leaderboard-card admin-dashboard" id="admin-dashboard">
       <div class="table-wrapper">
         <table class="leaderboard-table">
           <thead>
@@ -93,13 +103,10 @@
       </div>
     </section>
 
-    <section class="notes admin-dashboard hidden">
-      <p>Use file upload or online URL to load a leaderboard. Visitor page will display the latest saved results.</p>
+    <section class="notes admin-dashboard">
+      <p>Sign in as admin to upload files, load online data, export the leaderboard, or change the admin login.</p>
     </section>
 
-    <section class="notes">
-      <p>Open <a href="index.html">Visitor Page</a> to view the leaderboard without editing.</p>
-    </section>
   </main>
 
   <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>

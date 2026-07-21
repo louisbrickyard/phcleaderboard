@@ -1,10 +1,6 @@
 const leaderboardBody = document.getElementById('leaderboard-body');
 const lastUpdated = document.getElementById('last-updated');
 const searchInput = document.getElementById('search-input');
-const exportBtn = document.getElementById('export-btn');
-const fileInput = document.getElementById('file-input');
-const onlineUrl = document.getElementById('online-url');
-const loadUrlBtn = document.getElementById('load-url-btn');
 const accountBtn = document.getElementById('account-btn');
 const authPanel = document.getElementById('auth-panel');
 const loginUsername = document.getElementById('login-username');
@@ -189,7 +185,7 @@ function showVisitorView() {
 function showAdminView() {
   adminControls.classList.remove('hidden');
   pageLabel.textContent = 'Admin Mode';
-  notesText.textContent = 'You are signed in as admin. Upload files and update scores here.';
+  notesText.textContent = 'You are signed in as admin. Update scores here.';
   authPanel.classList.add('hidden');
   accountBtn.classList.add('hidden');
 }
@@ -246,217 +242,10 @@ function handleSearchInput(event) {
   renderLeaderboard();
 }
 
-function exportCsv() {
-  const headers = ['Rank', "Racer's Name", 'Round 1', 'Round 2', 'Round 3', 'Round 4', 'Round 5', 'Round 6', 'Total'];
-  const rows = [headers.join(',')];
-
-  leaderboard.forEach((entry) => {
-    const values = [entry.rank, `"${entry.name.replace(/"/g, '""')}"`, ...entry.rounds, entry.total];
-    rows.push(values.join(','));
-  });
-
-  const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'phc-leaderboard.csv';
-  link.style.display = 'none';
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
-}
-
-function normalizeHeader(value) {
-  return String(value || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[^a-z0-9 ]/g, '');
-}
-
-function parseSheetData(rows) {
-  if (!rows || rows.length < 2) return [];
-
-  const headers = rows[0].map(normalizeHeader);
-  const findIndex = (patterns) => {
-    return headers.findIndex((header) => patterns.some((pattern) => header.includes(pattern)));
-  };
-
-  const mapping = {
-    name: findIndex(['racer', 'name']),
-    round1: findIndex(['round 1', 'round1', 'r1']),
-    round2: findIndex(['round 2', 'round2', 'r2']),
-    round3: findIndex(['round 3', 'round3', 'r3']),
-    round4: findIndex(['round 4', 'round4', 'r4']),
-    round5: findIndex(['round 5', 'round5', 'r5']),
-    round6: findIndex(['round 6', 'round6', 'r6']),
-    total: findIndex(['total', 'overall']),
-  };
-
-  const results = [];
-
-  for (let rowIndex = 1; rowIndex < rows.length; rowIndex += 1) {
-    const row = rows[rowIndex];
-    if (!row) continue;
-
-    const name = String(row[mapping.name] || row[1] || '').trim();
-
-    const rounds = [
-      Number(row[mapping.round1] || 0),
-      Number(row[mapping.round2] || 0),
-      Number(row[mapping.round3] || 0),
-      Number(row[mapping.round4] || 0),
-      Number(row[mapping.round5] || 0),
-      Number(row[mapping.round6] || 0),
-    ].map((value) => (Number.isNaN(value) ? 0 : value));
-
-    const totalFromSheet = Number(row[mapping.total]);
-    const calculatedTotal = rounds.reduce((sum, value) => sum + value, 0);
-    const total = Number.isNaN(totalFromSheet) || !mapping.total ? calculatedTotal : totalFromSheet;
-
-    results.push({
-      name,
-      rounds,
-      total,
-      rank: 0,
-    });
-  }
-
-  return results;
-}
-
-function loadWorkbook(workbook, source = '') {
-  if (!workbook || workbook.SheetNames.length === 0) {
-    alert('No sheet found in the uploaded file.');
-    return;
-  }
-
-  const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-  const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
-  const parsed = parseSheetData(rows);
-
-  if (parsed.length === 0) {
-    alert('Could not parse a leaderboard from the selected file.');
-    return;
-  }
-
-  leaderboard = parsed;
-  renderLeaderboard();
-  if (source) saveBoardState(source);
-}
-
-function parseFile(file) {
-  const extension = file.name.split('.').pop().toLowerCase();
-  const reader = new FileReader();
-
-  reader.onload = (event) => {
-    const data = event.target.result;
-
-    if (extension === 'csv') {
-      const workbook = XLSX.read(data, { type: 'string' });
-      loadWorkbook(workbook, 'local-upload');
-      return;
-    }
-
-    const workbook = XLSX.read(data, { type: 'array' });
-    loadWorkbook(workbook, 'local-upload');
-  };
-
-  if (extension === 'csv') {
-    reader.readAsText(file);
-  } else {
-    reader.readAsArrayBuffer(file);
-  }
-}
-
-function getOnlineFileUrl(url) {
-  try {
-    const parsed = new URL(url.trim());
-    const host = parsed.hostname.toLowerCase();
-    const lowerPath = parsed.pathname.toLowerCase();
-
-    if (host === '1drv.ms') {
-      return url;
-    }
-
-    if (host.endsWith('onedrive.live.com')) {
-      const params = parsed.searchParams;
-      const resid = params.get('resid');
-      const authkey = params.get('authkey');
-      const action = params.get('action');
-
-      if (resid) {
-        const direct = new URL('https://onedrive.live.com/download');
-        direct.searchParams.set('resid', resid);
-        if (authkey) direct.searchParams.set('authkey', authkey);
-        if (action) direct.searchParams.set('action', action);
-        return direct.toString();
-      }
-
-      if (lowerPath.includes('/download')) {
-        return url;
-      }
-
-      if (lowerPath.includes('/redir') || lowerPath.includes('/embed') || lowerPath.includes('/view.aspx')) {
-        const direct = new URL('https://onedrive.live.com/download');
-        if (resid) direct.searchParams.set('resid', resid);
-        if (authkey) direct.searchParams.set('authkey', authkey);
-        return direct.toString();
-      }
-    }
-
-    return url;
-  } catch (error) {
-    return url;
-  }
-}
-
-function loadOnlineFile(url) {
-  const fetchUrl = getOnlineFileUrl(url);
-  fetch(fetchUrl, { redirect: 'follow' })
-    .then((response) => {
-      if (!response.ok) throw new Error(`Failed to load file: ${response.statusText}`);
-
-      const lowerUrl = fetchUrl.toLowerCase();
-      if (lowerUrl.endsWith('.csv')) {
-        return response.text().then((text) => ({ type: 'csv', content: text }));
-      }
-
-      return response.arrayBuffer().then((buffer) => ({ type: 'xlsx', content: buffer }));
-    })
-    .then(({ type, content }) => {
-      if (type === 'csv') {
-        const workbook = XLSX.read(content, { type: 'string' });
-        loadWorkbook(workbook, 'online-upload');
-      } else {
-        const workbook = XLSX.read(content, { type: 'array' });
-        loadWorkbook(workbook, 'online-upload');
-      }
-    })
-    .catch((error) => {
-      alert(`Unable to load online file: ${error.message}`);
-    });
-}
-
-function handleFileUpload(event) {
-  const file = event.target.files[0];
-  if (file) {
-    parseFile(file);
-  }
-}
-
-function handleLoadUrl() {
-  const url = onlineUrl.value.trim();
-  if (!url) {
-    alert('Please paste a valid Excel or CSV file URL.');
-    return;
-  }
-  loadOnlineFile(url);
-}
 
 leaderboardBody.addEventListener('input', updateEntry);
 accountBtn.addEventListener('click', openLoginPanel);
 searchInput.addEventListener('input', handleSearchInput);
-exportBtn.addEventListener('click', exportCsv);
-fileInput.addEventListener('change', handleFileUpload);
-loadUrlBtn.addEventListener('click', handleLoadUrl);
 loginBtn.addEventListener('click', loginAdmin);
 logoutBtn.addEventListener('click', logoutAdmin);
 
